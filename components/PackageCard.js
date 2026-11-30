@@ -42,7 +42,7 @@ export default function PackageCard({ pkg }) {
             Customizable
           </span>
         </div>
-        <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-navy-deep/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+        <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-navy-deep/85 px-2.5 py-1 text-xs font-semibold text-white">
           <CalendarDays className="size-3.5 text-gold" aria-hidden="true" />
           {pkg.duration || "Flexible duration"}
         </p>

@@ -24,7 +24,7 @@ export default function QuoteModal() {
   return (
     <Modal open={state.open} onClose={close} labelledBy="quote-modal-title">
       <div className="relative overflow-hidden bg-navy py-3.5 pl-5 pr-14 text-white sm:pl-6">
-        <div className="absolute -right-10 -top-16 size-36 rounded-full bg-blue/50 blur-2xl" aria-hidden="true" />
+        <div className="absolute -right-10 -top-16 size-36 rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.6),transparent_70%)]" aria-hidden="true" />
         <h2 id="quote-modal-title" className="font-display relative text-lg font-extrabold leading-snug">
           {state.title || "Get Your Free Kashmir Quote"}
         </h2>

@@ -1,28 +1,52 @@
 import { ExternalLink, MessageSquareQuote } from "lucide-react";
 import { BUSINESS } from "@/lib/site";
 import { REVIEWS } from "@/lib/reviews";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import GoogleBadge from "./GoogleBadge";
 import ReviewCarousel from "./ReviewCarousel";
 import Reveal from "./Reveal";
 import { WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
 
-// Verified reviews only (lib/reviews.js). While empty, an honest invitation to read
-// reviews on Google is shown instead of placeholder testimonials.
-export default function TestimonialsSection() {
+// Real reviews only: live Google reviews (lib/googleReviews.js) plus any verified
+// reviews added by hand in lib/reviews.js. With neither, an honest invitation to
+// read reviews on Google is shown instead.
+export default async function TestimonialsSection() {
+  const google = await getGoogleReviews();
+  const reviews = [
+    ...(google?.reviews || []).map((r) => ({ ...r, source: "Google" })),
+    ...REVIEWS.map((r, i) => ({
+      id: `manual-${i}`,
+      name: r.name,
+      photo: null,
+      authorUrl: null,
+      rating: r.rating || 0,
+      text: r.text,
+      time: r.time || r.trip || "",
+      url: r.source === "Google" ? BUSINESS.googleProfile : null,
+      source: r.source || "",
+    })),
+  ];
+
   return (
     <section id="reviews" className="section-y relative isolate overflow-hidden bg-navy text-white" aria-labelledby="reviews-title">
-      <div className="absolute -right-32 -top-32 -z-10 size-96 rounded-full bg-blue/40 blur-3xl" aria-hidden="true" />
+      <div className="absolute -right-32 -top-32 -z-10 size-96 rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.5),transparent_70%)]" aria-hidden="true" />
       <div className="container-x">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow eyebrow-dark">Testimonials</p>
           <h2 id="reviews-title" className="h2 mt-3 text-white">
             What Our <span className="text-gold">Travellers Say</span>
           </h2>
+          {reviews.some((r) => r.source === "Google") && (
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15">
+              <span className="flex text-gold" aria-hidden="true">★★★★★</span>
+              <span><span className="font-display text-base font-extrabold text-gold">{reviews.length}+</span> real reviews on Google</span>
+            </p>
+          )}
         </Reveal>
 
-        {REVIEWS.length > 0 ? (
+        {reviews.length > 0 ? (
           <div className="mt-10">
-            <ReviewCarousel reviews={REVIEWS} />
+            <ReviewCarousel reviews={reviews} />
           </div>
         ) : (
           <Reveal className="mx-auto mt-10 grid max-w-4xl items-center gap-8 rounded-3xl bg-white/6 p-6 ring-1 ring-white/10 sm:p-8 md:grid-cols-[auto_1fr]">
@@ -49,8 +73,19 @@ export default function TestimonialsSection() {
           </Reveal>
         )}
 
-        <div className="mx-auto mt-8 max-w-md">
+        <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-4">
           <GoogleBadge variant="card" />
+          {reviews.length > 0 && (
+            <a
+              href={BUSINESS.googleProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
+            >
+              Read all reviews or write one on Google
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </section>

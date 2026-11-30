@@ -21,7 +21,7 @@ export default function TrustSection() {
 
   return (
     <section id="about" className="section-y relative isolate overflow-hidden bg-light" aria-labelledby="trust-title">
-      <div className="absolute -left-40 top-10 -z-10 size-96 rounded-full bg-blue/10 blur-3xl" aria-hidden="true" />
+      <div className="absolute -left-40 top-10 -z-10 size-96 rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.14),transparent_70%)]" aria-hidden="true" />
       <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
         <Reveal>
           <p className="eyebrow eyebrow-gold">About Kashmir Holiday Lab</p>

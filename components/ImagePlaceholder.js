@@ -72,7 +72,7 @@ export default function ImagePlaceholder({
         </g>
       </svg>
       {label && (
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/70 px-2.5 py-1 text-[0.625rem] font-semibold text-navy/60 backdrop-blur-sm">
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[0.625rem] font-semibold text-navy/60">
           {label}
         </span>
       )}

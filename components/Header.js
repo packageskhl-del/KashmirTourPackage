@@ -43,16 +43,16 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50">
+    <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-navy"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-navy"
       >
         Skip to content
       </a>
 
-      {/* Utility strip */}
-      <div className="hidden bg-navy text-[0.8125rem] text-white/80 md:block">
+      {/* Utility strip: scrolls away with the page; only the main bar below stays sticky */}
+      <div className="relative z-50 hidden bg-navy text-[0.8125rem] text-white/80 md:block">
         <div className="container-x flex h-9 items-center justify-between gap-6">
           <p className="flex items-center gap-1.5">
             <MapPin className="size-3.5 text-gold" aria-hidden="true" />
@@ -71,8 +71,9 @@ export default function Header() {
         </div>
       </div>
 
+    <header className="sticky top-0 z-50">
       <div
-        className={`border-b bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+        className={`border-b bg-white transition-shadow duration-300 ${
           scrolled ? "border-line shadow-[0_8px_24px_-18px_rgb(16_42_67/0.45)]" : "border-transparent"
         }`}
       >
@@ -170,5 +171,6 @@ export default function Header() {
         </AnimatePresence>
       </div>
     </header>
+    </>
   );
 }

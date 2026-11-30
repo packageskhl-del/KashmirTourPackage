@@ -1,5 +1,6 @@
 import { ExternalLink, Star } from "lucide-react";
 import { BUSINESS, CLAIMS } from "@/lib/site";
+import { getGoogleReviews } from "@/lib/googleReviews";
 
 export function GoogleG({ className = "size-4" }) {
   return (
@@ -13,12 +14,16 @@ export function GoogleG({ className = "size-4" }) {
 }
 
 /**
- * Google trust badge. Shows the rating and count ONLY when CLAIMS.googleRating is
- * set (copied exactly from the Google Business Profile); otherwise it invites
+ * Google trust badge. Shows the LIVE rating and review count from Google (see
+ * lib/googleReviews.js), or CLAIMS.googleRating if set manually. Otherwise it invites
  * visitors to read the reviews on Google.
  */
-export default function GoogleBadge({ variant = "pill" }) {
-  const r = CLAIMS.googleRating;
+export default async function GoogleBadge({ variant = "pill" }) {
+  const live = await getGoogleReviews();
+  const r =
+    live && live.rating && live.count
+      ? { rating: live.rating.toFixed(1), count: live.count }
+      : CLAIMS.googleRating;
   if (variant === "card") {
     return (
       <a

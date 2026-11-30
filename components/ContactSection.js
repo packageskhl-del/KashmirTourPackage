@@ -20,8 +20,8 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="section-y relative isolate overflow-hidden bg-navy-deep text-white" aria-labelledby="contact-title">
-      <div className="snowfall -z-10 opacity-40" aria-hidden="true" />
-      <div className="absolute -bottom-40 -left-40 -z-10 size-[28rem] rounded-full bg-blue/30 blur-3xl" aria-hidden="true" />
+
+      <div className="absolute -bottom-40 -left-40 -z-10 size-[28rem] rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.35),transparent_70%)]" aria-hidden="true" />
 
       <div className="container-x grid gap-10 lg:grid-cols-[1fr_28rem] lg:gap-14">
         <Reveal>

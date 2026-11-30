@@ -41,7 +41,7 @@ export default function HeroSection() {
           {/* Trust + offer badges. The rating appears only when set in lib/site.js (CLAIMS). */}
           <div className="flex flex-nowrap items-center justify-center gap-1.5 whitespace-nowrap sm:flex-wrap sm:gap-2" style={rise(0)}>
             <GoogleBadge location="hero" />
-            <span className="hidden items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur-sm sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 sm:inline-flex">
               <ShieldCheck className="size-3.5 text-gold" aria-hidden="true" />
               Srinagar Local Travel Assistance
             </span>
@@ -92,7 +92,7 @@ export default function HeroSection() {
 
         {/* Integrated enquiry form */}
         <div id="hero-enquiry" className="mx-auto mt-5 max-w-6xl scroll-mt-28 sm:mt-10 lg:mt-12" style={rise(0.4)}>
-          <div className="rounded-3xl bg-white/12 p-1.5 ring-1 ring-white/20 backdrop-blur-md sm:p-2">
+          <div className="rounded-3xl bg-white/15 p-1.5 ring-1 ring-white/20 sm:p-2">
             <div className="rounded-[1.25rem] bg-white p-3.5 text-ink shadow-2xl sm:p-6">
               <div className="mb-3 flex flex-col gap-1 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="font-display text-base font-extrabold text-navy sm:text-lg">Get your free Kashmir tour plan</p>

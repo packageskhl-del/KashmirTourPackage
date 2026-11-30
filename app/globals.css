@@ -33,7 +33,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 7.5rem;
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -68,7 +68,9 @@ body {
 }
 
 /* Gentle falling snow over the winter hero and offer banner */
-.snowfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.snowfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
+/* Phones: one snow layer is enough and keeps scrolling smooth */
+@media (max-width: 767px) { .snowfall::after { display: none; } }
 .snowfall::before,
 .snowfall::after {
   content: "";
@@ -190,7 +192,7 @@ body {
   .btn-whatsapp:hover { background: #198548; }
   .btn-outline { border: 1.5px solid var(--color-line); color: var(--color-navy); background: #fff; }
   .btn-outline:hover { border-color: var(--color-navy); }
-  .btn-glass { border: 1px solid rgb(255 255 255 / 0.4); color: #fff; background: rgb(255 255 255 / 0.1); backdrop-filter: blur(6px); }
+  .btn-glass { border: 1px solid rgb(255 255 255 / 0.4); color: #fff; background: rgb(255 255 255 / 0.12); }
   .btn-glass:hover { background: rgb(255 255 255 / 0.2); }
 
   .link-underline {
