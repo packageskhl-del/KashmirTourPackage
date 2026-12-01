@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, CheckCircle2, Clock, Loader2, Phone, Send, Tag, User, Users, X } from "lucide-react";
 import { DAY_OPTIONS, TRAVELLER_OPTIONS, validateLead } from "@/lib/validation";
 import { trackGenerateLead } from "@/lib/tracking";
 import { WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
+
+export const THANK_YOU_PATH = "/thank-you/";
 
 const EMPTY = { name: "", phone: "", travelDate: "", travellers: "2", days: "6" };
 const travellerLabel = (o) => (o === "1" ? "1 Person" : `${o} People`);
@@ -24,6 +27,7 @@ export default function EnquiryForm({
   submitLabel = "Get My Free Kashmir Tour Plan",
 }) {
   const uid = useId();
+  const router = useRouter();
   const [values, setValues] = useState(EMPTY);
   const [interest, setInterest] = useState(initialInterest);
   const [errors, setErrors] = useState({});
@@ -38,10 +42,11 @@ export default function EnquiryForm({
 
   useEffect(() => {
     startedAt.current = Date.now();
+    router.prefetch(THANK_YOU_PATH);
     const d = new Date();
     // Earliest date = local today, set on the DOM node after hydration.
     if (dateRef.current) dateRef.current.min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  }, []);
+  }, [router]);
 
   const set = (name) => (e) => {
     setValues((v) => ({ ...v, [name]: e.target.value }));
@@ -82,6 +87,8 @@ export default function EnquiryForm({
         setStatus("success");
         // Conversion fires only here, after the server confirms the lead was stored.
         if (json.leadId) trackGenerateLead({ leadId: json.leadId, formLocation: location });
+        // Client-side navigation keeps tags running, so the conversion is not lost.
+        router.push(THANK_YOU_PATH);
         return;
       }
       if (json.errors) setErrors(json.errors);

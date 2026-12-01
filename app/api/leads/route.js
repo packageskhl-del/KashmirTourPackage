@@ -1,10 +1,12 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import nodemailer from "nodemailer";
 import { validateLead } from "@/lib/validation";
 
 // Lead intake. Configure at least one destination in the server environment:
 //   LEAD_WEBHOOK_URL     POSTs the lead as JSON (Google Apps Script → Sheet, Zapier, Make, CRM…)
 //   LEAD_WEBHOOK_SECRET  optional, sent as the X-Lead-Secret header
+//   GMAIL_USER + GMAIL_APP_PASSWORD (+ LEAD_NOTIFY_EMAIL)  email via Gmail SMTP
 //   RESEND_API_KEY + LEAD_NOTIFY_EMAIL (+ LEAD_FROM_EMAIL)  email notification via Resend
 //   LEADS_FILE           local NDJSON file (used automatically in development; on a
 //                        VPS set it to a path outside the web root)
@@ -58,12 +60,10 @@ async function toWebhook(lead) {
   return true;
 }
 
-async function toEmail(lead) {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.LEAD_NOTIFY_EMAIL;
-  if (!key || !to) return null;
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const rows = [
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function leadRows(lead) {
+  return [
     ["Name", lead.name],
     ["Mobile", `+91 ${lead.phone}`],
     ["Travel date", lead.travelDate],
@@ -74,14 +74,46 @@ async function toEmail(lead) {
     ["Page", lead.page],
     ["Received", lead.receivedAt],
   ];
+}
+
+const leadSubject = (lead) => `New Kashmir tour enquiry: ${lead.name}, ${lead.travellers} travellers`;
+const leadHtml = (lead) =>
+  `<table>${leadRows(lead).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`;
+
+// Gmail SMTP using an App Password (Google account → Security → 2-Step Verification → App passwords).
+async function toGmail(lead) {
+  const user = process.env.GMAIL_USER;
+  const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
+  if (!user || !pass) return null;
+  const transport = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass },
+    connectionTimeout: 8000,
+    socketTimeout: 8000,
+  });
+  await transport.sendMail({
+    from: `Kashmir Holiday Lab Website <${user}>`,
+    to: process.env.LEAD_NOTIFY_EMAIL || user,
+    subject: leadSubject(lead),
+    html: leadHtml(lead),
+  });
+  return true;
+}
+
+async function toEmail(lead) {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.LEAD_NOTIFY_EMAIL;
+  if (!key || !to) return null;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.LEAD_FROM_EMAIL || "Kashmir Holiday Lab <onboarding@resend.dev>",
       to: [to],
-      subject: `New Kashmir tour enquiry: ${lead.name}, ${lead.travellers} travellers`,
-      html: `<table>${rows.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`,
+      subject: leadSubject(lead),
+      html: leadHtml(lead),
     }),
     signal: AbortSignal.timeout(8000),
   });
@@ -136,7 +168,7 @@ export async function POST(req) {
     receivedAt: new Date().toISOString(),
   };
 
-  const results = await Promise.allSettled([toWebhook(lead), toEmail(lead), toFile(lead)]);
+  const results = await Promise.allSettled([toWebhook(lead), toGmail(lead), toEmail(lead), toFile(lead)]);
   const stored = results.some((r) => r.status === "fulfilled" && r.value === true);
   results.forEach((r) => {
     // Log failures without personal data.
@@ -148,7 +180,7 @@ export async function POST(req) {
     return json(
       {
         ok: false,
-        message: "We couldn't receive your enquiry right now. Please call +91 94694 47890 or message us on WhatsApp.",
+        message: "We couldn't receive your enquiry right now. Please call +91 70064 64948 or message us on WhatsApp.",
       },
       503
     );

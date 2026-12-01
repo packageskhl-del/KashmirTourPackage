@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MapPin, ShieldCheck } from "lucide-react";
 import { QUOTE_EVENT } from "@/lib/prefill";
 import Modal from "./Modal";
@@ -9,20 +10,23 @@ import EnquiryForm from "./EnquiryForm";
 // One quote form in a modal, opened by every "Get Free Quote" / "Enquire Now"
 // button on the page, prefilled with what the traveller clicked on.
 export default function QuoteModal() {
-  const [state, setState] = useState({ open: false, interest: "", title: "", key: 0 });
+  const pathname = usePathname();
+  const [state, setState] = useState({ open: false, interest: "", title: "", key: 0, path: "" });
+  // Closes by itself when the page changes (e.g. redirect to the thank-you page).
+  const open = state.open && state.path === pathname;
   const close = useCallback(() => setState((s) => ({ ...s, open: false })), []);
 
   useEffect(() => {
     const onOpen = (e) => {
       const { interest = "", title = "" } = e.detail || {};
-      setState((s) => ({ open: true, interest, title, key: s.key + 1 }));
+      setState((s) => ({ open: true, interest, title, key: s.key + 1, path: pathname }));
     };
     window.addEventListener(QUOTE_EVENT, onOpen);
     return () => window.removeEventListener(QUOTE_EVENT, onOpen);
-  }, []);
+  }, [pathname]);
 
   return (
-    <Modal open={state.open} onClose={close} labelledBy="quote-modal-title">
+    <Modal open={open} onClose={close} labelledBy="quote-modal-title">
       <div className="relative overflow-hidden bg-navy py-3.5 pl-5 pr-14 text-white sm:pl-6">
         <div className="absolute -right-10 -top-16 size-36 rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.6),transparent_70%)]" aria-hidden="true" />
         <h2 id="quote-modal-title" className="font-display relative text-lg font-extrabold leading-snug">
