@@ -4,11 +4,17 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MapPin, ShieldCheck } from "lucide-react";
 import { QUOTE_EVENT } from "@/lib/prefill";
+import { PAGE_PATH } from "@/lib/site";
 import Modal from "./Modal";
 import EnquiryForm from "./EnquiryForm";
 
 // One quote form in a modal, opened by every "Get Free Quote" / "Enquire Now"
 // button on the page, prefilled with what the traveller clicked on.
+// It also opens by itself once per visit, a few seconds after the landing page loads.
+const AUTO_OPEN_MS = 3000;
+const AUTO_KEY = "khl_auto_quote_shown";
+const samePath = (a, b) => a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
+
 export default function QuoteModal() {
   const pathname = usePathname();
   const [state, setState] = useState({ open: false, interest: "", title: "", key: 0, path: "" });
@@ -19,10 +25,33 @@ export default function QuoteModal() {
   useEffect(() => {
     const onOpen = (e) => {
       const { interest = "", title = "" } = e.detail || {};
-      setState((s) => ({ open: true, interest, title, key: s.key + 1, path: pathname }));
+      setState((s) => ({ open: true, interest, title, key: s.key + 1, path: pathname, auto: false }));
     };
     window.addEventListener(QUOTE_EVENT, onOpen);
     return () => window.removeEventListener(QUOTE_EVENT, onOpen);
+  }, [pathname]);
+
+  // Auto-open on the landing page only (not on thank-you or legal pages).
+  useEffect(() => {
+    if (!samePath(pathname, PAGE_PATH)) return;
+    try {
+      if (sessionStorage.getItem(AUTO_KEY)) return;
+    } catch {
+      // storage blocked: still show it once on this page load
+    }
+    const t = setTimeout(() => {
+      const el = document.activeElement;
+      // Do not interrupt someone already typing in a form or with a dialog open.
+      if (el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+      if (document.querySelector("[role=dialog]")) return;
+      try {
+        sessionStorage.setItem(AUTO_KEY, "1");
+      } catch {
+        // ignore
+      }
+      setState((s) => (s.open ? s : { open: true, interest: "", title: "", key: s.key + 1, path: pathname, auto: true }));
+    }, AUTO_OPEN_MS);
+    return () => clearTimeout(t);
   }, [pathname]);
 
   return (
@@ -38,7 +67,7 @@ export default function QuoteModal() {
         </p>
       </div>
       <div className="px-5 py-5 sm:px-6">
-        <EnquiryForm key={state.key} location="quote_modal" initialInterest={state.interest} autoFocus />
+        <EnquiryForm key={state.key} location="quote_modal" initialInterest={state.interest} autoFocus={!state.auto} />
         <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted">
           <ShieldCheck className="size-4 text-blue" aria-hidden="true" />
           Your details are used only to plan your trip.
