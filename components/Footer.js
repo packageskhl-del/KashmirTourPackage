@@ -92,9 +92,20 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col items-center gap-3 py-6 text-center text-xs text-white/55 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:text-left">
           <p>© 2026 Kashmir Holiday Lab. All Rights Reserved.</p>
-          <ul className="flex gap-6">
+          <p className="order-first text-sm text-white/80 md:order-none md:text-[0.9375rem]">
+            Created by{" "}
+            <a
+              href="https://deenxconsultancy.com/"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-gold underline-offset-4 hover:underline"
+            >
+              deenxconsultancy.com
+            </a>
+          </p>
+          <ul className="flex gap-6 md:justify-self-end">
             <li>
               <a href="/privacy-policy/" className="hover:text-gold">
                 Privacy Policy
