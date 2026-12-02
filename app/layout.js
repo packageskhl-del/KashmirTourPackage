@@ -39,7 +39,10 @@ export const viewport = {
 // NEXT_PUBLIC_GADS_ID  Google Ads tag, e.g. AW-123456789 (direct gtag conversion).
 // NEXT_PUBLIC_GADS_LEAD_LABEL  conversion label for the lead conversion action.
 const pick = (v, re) => (re.test(v || "") ? v : null);
-const GTM_ID = pick(process.env.NEXT_PUBLIC_GTM_ID, /^GTM-[A-Z0-9]+$/);
+// Live container for packages.kashmirholidaylab.com. Used only in production builds so
+// local testing does not add fake visits/leads; NEXT_PUBLIC_GTM_ID overrides it.
+const DEFAULT_GTM_ID = process.env.NODE_ENV === "production" ? "GTM-MVHJJLHM" : null;
+const GTM_ID = pick(process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID, /^GTM-[A-Z0-9]+$/);
 const GA4_ID = pick(process.env.NEXT_PUBLIC_GA4_ID, /^G-[A-Z0-9]+$/);
 const GADS_ID = pick(process.env.NEXT_PUBLIC_GADS_ID, /^AW-\d+$/);
 const GADS_LABEL = pick(process.env.NEXT_PUBLIC_GADS_LEAD_LABEL, /^[A-Za-z0-9_-]+$/);
