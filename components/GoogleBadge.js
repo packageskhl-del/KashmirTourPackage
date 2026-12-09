@@ -47,7 +47,7 @@ export default async function GoogleBadge({ variant = "pill" }) {
                 </span>
               </span>
               <span className="block text-sm text-muted">
-                Based on {r.count} Google reviews
+                {r.count ? `Based on ${r.count} Google reviews` : "Rated 5 stars by our travellers on Google"}
               </span>
             </>
           ) : (
@@ -80,7 +80,7 @@ export default async function GoogleBadge({ variant = "pill" }) {
               <Star key={i} className="size-3 fill-current" />
             ))}
           </span>
-          <span className="text-muted">({r.count} reviews)</span>
+          <span className="text-muted">{r.count ? `(${r.count} reviews)` : "Reviews"}</span>
         </>
       ) : (
         <>
