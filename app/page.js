@@ -11,12 +11,13 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileCallBar from "@/components/MobileCallBar";
-import { breadcrumbSchema, faqSchema, landingMetadata, toJsonLd, travelAgencySchema } from "@/lib/seo";
+import { faqSchema, landingMetadata, toJsonLd, travelAgencySchema, websiteSchema } from "@/lib/seo";
 
 export const metadata = landingMetadata();
 
-export default function BestKashmirTourPackagesPage() {
-  const schemas = [travelAgencySchema(), breadcrumbSchema(), faqSchema()];
+// The landing page is the home page: packages.kashmirholidaylab.com/
+export default function HomePage() {
+  const schemas = [websiteSchema(), travelAgencySchema(), faqSchema()];
 
   return (
     <>

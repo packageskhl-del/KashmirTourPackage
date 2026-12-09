@@ -22,9 +22,9 @@ const nextConfig = {
     },
   },
   async redirects() {
-    // The landing page lives at /best-kashmir-tour-packages/. Remove this redirect
-    // if a separate homepage is built later.
-    return [{ source: "/", destination: "/best-kashmir-tour-packages/", permanent: false }];
+    // The landing page is the home page (/). The old address keeps working for
+    // existing links and ads, and passes its search ranking to /.
+    return [{ source: "/best-kashmir-tour-packages", destination: "/", permanent: true }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
