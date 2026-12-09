@@ -27,8 +27,8 @@ export default function PackageSection() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted">
-          Packages are planned from Srinagar. Flights or trains are not included unless stated in your quote. Prices are shared
-          after we understand your dates, group size and stay category.
+          Packages are planned from Srinagar. Flights or trains are not included unless stated in your quote. Prices shown are
+          starting rates per person; your final quote depends on travel dates, group size and stay category.
         </p>
       </div>
     </section>
