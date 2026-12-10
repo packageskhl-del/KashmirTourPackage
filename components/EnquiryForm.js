@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, CheckCircle2, Clock, Loader2, Phone, Send, Tag, User, Users, X } from "lucide-react";
 import { DAY_OPTIONS, TRAVELLER_OPTIONS, validateLead } from "@/lib/validation";
@@ -27,7 +26,6 @@ export default function EnquiryForm({
   submitLabel = "Get My Free Kashmir Tour Plan",
 }) {
   const uid = useId();
-  const router = useRouter();
   const [values, setValues] = useState(EMPTY);
   const [interest, setInterest] = useState(initialInterest);
   const [errors, setErrors] = useState({});
@@ -42,11 +40,10 @@ export default function EnquiryForm({
 
   useEffect(() => {
     startedAt.current = Date.now();
-    router.prefetch(THANK_YOU_PATH);
     const d = new Date();
     // Earliest date = local today, set on the DOM node after hydration.
     if (dateRef.current) dateRef.current.min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  }, [router]);
+  }, []);
 
   const set = (name) => (e) => {
     setValues((v) => ({ ...v, [name]: e.target.value }));
@@ -87,8 +84,10 @@ export default function EnquiryForm({
         setStatus("success");
         // Conversion fires only here, after the server confirms the lead was stored.
         if (json.leadId) trackGenerateLead({ leadId: json.leadId, formLocation: location });
-        // Client-side navigation keeps tags running, so the conversion is not lost.
-        router.push(THANK_YOU_PATH);
+        // Full page load (not client-side navigation) so GTM's Page View trigger on the
+        // thank-you URL fires. A short pause lets tags sent for generate_lead go out first.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload is intended
+        setTimeout(() => window.location.assign(THANK_YOU_PATH), 400);
         return;
       }
       if (json.errors) setErrors(json.errors);
