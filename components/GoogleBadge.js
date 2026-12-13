@@ -1,5 +1,5 @@
 import { ExternalLink, Star } from "lucide-react";
-import { BUSINESS, CLAIMS } from "@/lib/site";
+import { BUSINESS, CLAIMS, reviewSummary } from "@/lib/site";
 import { getGoogleReviews } from "@/lib/googleReviews";
 
 export function GoogleG({ className = "size-4" }) {
@@ -47,7 +47,7 @@ export default async function GoogleBadge({ variant = "pill" }) {
                 </span>
               </span>
               <span className="block text-sm text-muted">
-                {r.count ? `Based on ${r.count} Google reviews` : "Rated 5 stars by our travellers on Google"}
+                {reviewSummary(r)}
               </span>
             </>
           ) : (
@@ -74,13 +74,7 @@ export default async function GoogleBadge({ variant = "pill" }) {
       <GoogleG />
       {r ? (
         <>
-          Google {r.rating}
-          <span className="flex text-gold" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} className="size-3 fill-current" />
-            ))}
-          </span>
-          <span className="text-muted">{r.count ? `(${r.count} reviews)` : "Reviews"}</span>
+          {reviewSummary(r)}
         </>
       ) : (
         <>

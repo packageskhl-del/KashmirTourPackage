@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, CheckCircle2, Clock, Loader2, Phone, Send, Tag, User, Users, X } from "lucide-react";
 import { DAY_OPTIONS, TRAVELLER_OPTIONS, validateLead } from "@/lib/validation";
 import { trackGenerateLead } from "@/lib/tracking";
+import { RESPONSE_PROMISE } from "@/lib/site";
 import { WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
 
 export const THANK_YOU_PATH = "/thank-you/";
@@ -261,7 +262,11 @@ export default function EnquiryForm({
           <span className="font-semibold text-[#b42318]">{message}</span>
         ) : (
           <>
-            Free, personalised itinerary and quote with no obligation to book. See our{" "}
+            <span className={`mb-1 flex items-start justify-center gap-1.5 font-semibold text-navy ${bar ? "lg:justify-start" : ""}`}>
+              <Clock className="mt-px size-3.5 shrink-0 text-blue" aria-hidden="true" />
+              {RESPONSE_PROMISE}
+            </span>
+            No obligation to book. See our{" "}
             <a href="/privacy-policy/" className="underline underline-offset-2 hover:text-navy">
               privacy policy
             </a>

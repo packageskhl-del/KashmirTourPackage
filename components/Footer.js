@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { ADDRESS_LINE, BUSINESS, NAV_LINKS, PAGE_PATH } from "@/lib/site";
+import { ADDRESS_LINE, BUSINESS, NAV_LINKS, PAGE_PATH, trustLine } from "@/lib/site";
 import { DESTINATIONS } from "@/lib/content";
 import { FEATURED_PACKAGES } from "@/lib/packages";
 import { CallLink, EmailLink, WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
@@ -22,8 +22,12 @@ export default function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-            Kashmir Holiday Lab is a Srinagar-based tour and travel agency, owned by {BUSINESS.owner}, planning customized
-            Kashmir tour packages with hotels, houseboats, cabs and sightseeing.
+            Kashmir Holiday Lab is a Srinagar-based tour and travel agency, owned by {BUSINESS.owner}, planning Kashmir
+            tour packages with hotels, houseboats, cabs and sightseeing.
+          </p>
+          <p className="mt-4 inline-flex items-start gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/10">
+            <MapPin className="mt-px size-3.5 shrink-0 text-gold" aria-hidden="true" />
+            {trustLine()}
           </p>
           <address className="mt-5 space-y-2.5 text-sm not-italic text-white/75">
             <p className="flex gap-2.5">

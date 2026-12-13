@@ -1,4 +1,4 @@
-import { BedDouble, CalendarDays, CarFront, Camera, MapPin, Utensils } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import EnquireLink from "./EnquireLink";
 import ItineraryDrawer from "./ItineraryDrawer";
@@ -14,13 +14,6 @@ const BADGE = {
 
 /** Reusable package card. All fields come from lib/packages.js. */
 export default function PackageCard({ pkg }) {
-  const inclusions = [
-    { icon: BedDouble, label: "Hotel", value: pkg.hotel },
-    { icon: Utensils, label: "Meals", value: pkg.meals },
-    { icon: CarFront, label: "Cab", value: pkg.transport },
-    { icon: Camera, label: "Sightseeing", value: pkg.sightseeing },
-  ];
-
   return (
     <article id={`package-${pkg.id}`} className="card card-hover group flex w-full scroll-mt-28 flex-col">
       <div className="relative overflow-hidden">
@@ -39,7 +32,7 @@ export default function PackageCard({ pkg }) {
             {pkg.category}
           </span>
           <span className="rounded-full bg-white/95 px-2.5 py-1 text-[0.6875rem] font-bold text-navy shadow-sm">
-            Customizable
+            {pkg.meals ? "Hotel · Meals · Cab" : "Hotel · Cab"}
           </span>
         </div>
         <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-navy-deep/85 px-2.5 py-1 text-xs font-semibold text-white">
@@ -56,20 +49,6 @@ export default function PackageCard({ pkg }) {
         </p>
         <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-relaxed text-muted">{pkg.description}</p>
 
-        {/* Compact inclusion chips; full details are in the itinerary drawer */}
-        <ul className="mt-3 flex flex-wrap gap-1.5">
-          {inclusions.map(({ icon: Icon, label, value }) => (
-            <li
-              key={label}
-              className="inline-flex items-center gap-1 rounded-md bg-light px-2 py-1 text-[0.6875rem] font-semibold text-navy"
-              title={value || "As per quote"}
-            >
-              <Icon className="size-3.5 shrink-0 text-blue" aria-hidden="true" />
-              {label}
-              <span className="sr-only">: {value || "As per quote"}</span>
-            </li>
-          ))}
-        </ul>
 
         <div className="mt-3 flex items-end justify-between gap-3 border-t border-dashed border-line pt-3">
           <div>
@@ -89,6 +68,14 @@ export default function PackageCard({ pkg }) {
             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-bold text-blue hover:bg-blue-soft"
           />
         </div>
+
+        {/* What the starting price includes (from lib/packages.js) */}
+        <p className="mt-2 flex-1 text-[0.75rem] leading-relaxed text-muted">
+          <span className="font-bold text-navy">Includes: </span>
+          {[pkg.hotel, pkg.meals, pkg.transport, pkg.sightseeing && `Sightseeing: ${pkg.sightseeing}`]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
 
         <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
           <EnquireLink interest={pkg.name} title={`Quote for ${pkg.name}`} className="btn btn-accent min-h-10 px-3">

@@ -14,7 +14,8 @@ export default function PackageSection() {
             </h2>
           </div>
           <p className="lede md:max-w-sm">
-            Every package is customizable. Choose a starting point and we&apos;ll tailor the stays, route and pace to you.
+            Each price includes your hotel or houseboat, breakfast &amp; dinner, a private cab and sightseeing. Change any
+            stay, day or route before you book.
           </p>
         </Reveal>
 

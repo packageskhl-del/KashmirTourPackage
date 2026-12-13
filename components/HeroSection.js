@@ -1,5 +1,5 @@
-import { BedDouble, Headset, MapPin, ShieldCheck, Snowflake, SlidersHorizontal, Sparkles, Star } from "lucide-react";
-import { CLAIMS } from "@/lib/site";
+import { BedDouble, CarFront, Headset, MapPin, ShieldCheck, Snowflake, Sparkles, Star } from "lucide-react";
+import { CLAIMS, trustLine } from "@/lib/site";
 import { HERO_IMAGE } from "@/lib/content";
 import { SEASONAL_OFFER } from "@/lib/offer";
 import ImagePlaceholder from "./ImagePlaceholder";
@@ -11,7 +11,7 @@ import { WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
 const rise = (d) => ({ animation: `khl-rise 0.9s cubic-bezier(.22,1,.36,1) ${d}s both` });
 
 const TRUST = [
-  { icon: SlidersHorizontal, title: "Customized Holidays", text: "Planned around your dates & budget" },
+  { icon: CarFront, title: "Private Cab Included", text: "Airport transfers & sightseeing" },
   { icon: BedDouble, title: "Hotels & Houseboats", text: "In the category you choose" },
   { icon: MapPin, title: "Srinagar Local Office", text: "Kothi Bagh, Srinagar" },
   { icon: Headset, title: "Personal Support", text: "Call & WhatsApp throughout" },
@@ -64,9 +64,16 @@ export default function HeroSection() {
             </span>
           </h1>
 
+          {/* Trust line: J&K Tourism registration (when set in lib/site.js) and the Srinagar office */}
+          <p className="mx-auto mt-2 flex max-w-2xl items-start justify-center gap-1.5 text-[0.6875rem] font-semibold text-white/85 [text-shadow:0_1px_6px_rgb(0_0_0/0.6)] sm:mt-3 sm:items-center sm:text-xs" style={rise(0.15)}>
+            <MapPin className="mt-px size-3.5 shrink-0 text-gold sm:mt-0" aria-hidden="true" />
+            <span>{trustLine()}</span>
+          </p>
+
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.6)] sm:mt-5 sm:text-base sm:text-white/90" style={rise(0.2)}>
-            Discover Kashmir with customized holiday packages covering Srinagar, Gulmarg, Pahalgam, Sonamarg and more.
-            <span className="hidden sm:inline">Enjoy comfortable hotels, scenic destinations and personalized travel arrangements.</span>
+            Hotel or houseboat, breakfast &amp; dinner, a private cab and sightseeing across Srinagar, Gulmarg, Pahalgam
+            and Sonamarg.
+            <span className="hidden sm:inline"> Planned by our team in Srinagar around your dates and budget.</span>
           </p>
 
           {CLAIMS.startingPrice && (

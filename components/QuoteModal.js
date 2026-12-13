@@ -59,7 +59,7 @@ export default function QuoteModal() {
       <div className="relative overflow-hidden bg-navy py-3.5 pl-5 pr-14 text-white sm:pl-6">
         <div className="absolute -right-10 -top-16 size-36 rounded-full bg-[radial-gradient(circle,rgb(36_107_145/0.6),transparent_70%)]" aria-hidden="true" />
         <h2 id="quote-modal-title" className="font-display relative text-lg font-extrabold leading-snug">
-          {state.title || "Get Your Free Kashmir Quote"}
+          {state.title || "Plan Your Kashmir Trip"}
         </h2>
         <p className="relative mt-0.5 flex items-center gap-1.5 text-xs text-white/70">
           <MapPin className="size-3.5 shrink-0 text-gold" aria-hidden="true" />

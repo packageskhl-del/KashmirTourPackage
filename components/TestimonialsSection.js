@@ -1,5 +1,5 @@
 import { ExternalLink, MessageSquareQuote } from "lucide-react";
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, reviewSummary } from "@/lib/site";
 import { REVIEWS } from "@/lib/reviews";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import GoogleBadge from "./GoogleBadge";
@@ -36,10 +36,10 @@ export default async function TestimonialsSection() {
           <h2 id="reviews-title" className="h2 mt-3 text-white">
             What Our <span className="text-gold">Travellers Say</span>
           </h2>
-          {reviews.some((r) => r.source === "Google") && (
+          {reviewSummary() && (
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15">
               <span className="flex text-gold" aria-hidden="true">★★★★★</span>
-              <span><span className="font-display text-base font-extrabold text-gold">{reviews.length}+</span> real reviews on Google</span>
+              <span>{reviewSummary()}</span>
             </p>
           )}
         </Reveal>
