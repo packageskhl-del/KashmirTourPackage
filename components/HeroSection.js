@@ -56,8 +56,8 @@ export default function HeroSection() {
           </div>
 
           <h1 id="hero-title" className="font-display mt-3.5 text-balance [text-shadow:0_2px_14px_rgb(0_0_0/0.55)] sm:mt-6" style={rise(0.1)}>
-            <span className="block whitespace-nowrap text-[clamp(1.2rem,6vw,3.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] sm:whitespace-normal">
-              Best Kashmir Tour Packages
+            <span className="block text-[clamp(1.35rem,6.6vw,3.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
+              Kashmir Tour Packages from Srinagar
             </span>
             <span className="mt-1.5 block text-[clamp(0.95rem,4.2vw,2.1rem)] font-bold sm:mt-2 leading-tight tracking-[-0.02em] text-gold">
               Explore Paradise with Kashmir Holiday Lab
@@ -102,7 +102,7 @@ export default function HeroSection() {
           <div className="rounded-3xl bg-white/15 p-1.5 ring-1 ring-white/20 sm:p-2">
             <div className="rounded-[1.25rem] bg-white p-3.5 text-ink shadow-2xl sm:p-6">
               <div className="mb-3 flex flex-col gap-1 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="font-display text-base font-extrabold text-navy sm:text-lg">Get your free Kashmir tour plan</p>
+                <p className="font-display text-base font-extrabold text-navy sm:text-lg">Get a free quote for your Kashmir trip</p>
                 <p className="hidden items-center gap-1.5 text-xs font-semibold text-blue sm:flex">
                   <Headset className="size-4" aria-hidden="true" />
                   Our Srinagar team replies with a personalised itinerary

@@ -1,5 +1,5 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import { ADDRESS_LINE, BUSINESS, NAV_LINKS, PAGE_PATH, trustLine } from "@/lib/site";
+import { BadgeCheck, Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ADDRESS_LINE, BUSINESS, NAV_LINKS, PAGE_PATH, POLICY_LINKS } from "@/lib/site";
 import { DESTINATIONS } from "@/lib/content";
 import { FEATURED_PACKAGES } from "@/lib/packages";
 import { CallLink, EmailLink, WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
@@ -22,14 +22,19 @@ export default function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-            Kashmir Holiday Lab is a Srinagar-based tour and travel agency, owned by {BUSINESS.owner}, planning Kashmir
+            {BUSINESS.legalName} is a Srinagar-based tour and travel agency, owned by {BUSINESS.owner}, planning Kashmir
             tour packages with hotels, houseboats, cabs and sightseeing.
           </p>
-          <p className="mt-4 inline-flex items-start gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/10">
-            <MapPin className="mt-px size-3.5 shrink-0 text-gold" aria-hidden="true" />
-            {trustLine()}
-          </p>
+          {/* Business identity: legal name, licence, address, phone, email, main website */}
           <address className="mt-5 space-y-2.5 text-sm not-italic text-white/75">
+            <p className="flex gap-2.5 font-semibold text-white">
+              <Building2 className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+              {BUSINESS.legalName}
+            </p>
+            <p className="flex gap-2.5">
+              <BadgeCheck className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+              {BUSINESS.licence}
+            </p>
             <p className="flex gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
               {ADDRESS_LINE}
@@ -41,6 +46,12 @@ export default function Footer() {
             <p className="flex gap-2.5">
               <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
               <EmailLink location="footer" className="break-all hover:text-gold" />
+            </p>
+            <p className="flex gap-2.5">
+              <Globe className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+              <a href={BUSINESS.mainWebsite} target="_blank" rel="noopener" className="hover:text-gold">
+                kashmirholidaylab.com
+              </a>
             </p>
           </address>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -82,22 +93,19 @@ export default function Footer() {
               </a>
             </li>
           ))}
-          <li>
-            <a href="/privacy-policy/" className="hover:text-gold">
-              Privacy Policy
-            </a>
-          </li>
-          <li>
-            <a href="/terms-and-conditions/" className="hover:text-gold">
-              Terms &amp; Conditions
-            </a>
-          </li>
+          {POLICY_LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="hover:text-gold">
+                {l.label}
+              </a>
+            </li>
+          ))}
         </Col>
       </div>
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center gap-3 py-6 text-center text-xs text-white/55 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:text-left">
-          <p>© 2026 Kashmir Holiday Lab. All Rights Reserved.</p>
+          <p>© 2026 {BUSINESS.legalName}. All Rights Reserved.</p>
           <p className="order-first text-sm text-white/80 md:order-none md:text-[0.9375rem]">
             Created by{" "}
             <a
@@ -109,17 +117,14 @@ export default function Footer() {
               deenxconsultancy.com
             </a>
           </p>
-          <ul className="flex gap-6 md:justify-self-end">
-            <li>
-              <a href="/privacy-policy/" className="hover:text-gold">
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a href="/terms-and-conditions/" className="hover:text-gold">
-                Terms &amp; Conditions
-              </a>
-            </li>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-self-end md:justify-end">
+            {POLICY_LINKS.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="hover:text-gold">
+                  {l.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

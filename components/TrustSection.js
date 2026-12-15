@@ -1,22 +1,23 @@
-import { BadgeCheck, CarFront, Heart, MapPinned, Route, UserRound } from "lucide-react";
-import { CLAIMS } from "@/lib/site";
+import { BadgeCheck, CarFront, ClipboardCheck, MapPinned, Route, UserRound } from "lucide-react";
+import { ADDRESS_LINE, BUSINESS, CLAIMS } from "@/lib/site";
 import { tone } from "@/lib/tones";
 import GoogleBadge from "./GoogleBadge";
 import EnquireLink from "./EnquireLink";
 import Reveal from "./Reveal";
 
-// Only real, verifiable trust points. Counts and registrations appear only when
-// filled in lib/site.js (CLAIMS).
+// Plain, verifiable facts about the business only (no ratings or promises here).
 export default function TrustSection() {
   const points = [
-    { icon: MapPinned, title: "Srinagar-based team", text: "Our office is in Kothi Bagh, Srinagar, so local timings and road conditions shape every plan." },
-    { icon: UserRound, title: "Owner-led planning", text: "Trips are planned under the guidance of Umar Malik, owner of Kashmir Holiday Lab." },
-    { icon: Route, title: "Personalized itineraries", text: "No copy-paste plans. Your route, stays and pace are built around you." },
-    { icon: CarFront, title: "Hotels, houseboats & cabs", text: "Stays and transport arranged in the category you choose, confirmed before you travel." },
-    { icon: Heart, title: "Families & couples", text: "Plans paced for children, elders, honeymooners and groups." },
-    CLAIMS.registration
-      ? { icon: BadgeCheck, title: CLAIMS.registration, text: "Registered tour operator." }
-      : { icon: BadgeCheck, title: "Clear, itemised quotes", text: "You see exactly what is included before you book." },
+    { icon: UserRound, title: "Who we are", text: `${BUSINESS.legalName} is a tour and travel agency owned by ${BUSINESS.owner}.` },
+    { icon: MapPinned, title: "Office in Srinagar", text: ADDRESS_LINE },
+    { icon: BadgeCheck, title: "Licensed by J&K Tourism", text: `J&K Tourism Department Licence No. ${BUSINESS.licenceNo}.` },
+    { icon: Route, title: "Kashmir tour packages", text: "Trips covering Srinagar, Gulmarg, Pahalgam, Sonamarg and other parts of the valley." },
+    { icon: CarFront, title: "Hotels, houseboats & cabs", text: "We book your hotel or houseboat and a private cab for transfers and sightseeing." },
+    {
+      icon: ClipboardCheck,
+      title: "How booking works",
+      text: "Send an enquiry, receive a written quote and itinerary, and confirm the booking only when you are ready.",
+    },
   ];
 
   return (
@@ -26,11 +27,12 @@ export default function TrustSection() {
         <Reveal>
           <p className="eyebrow eyebrow-gold">About Kashmir Holiday Lab</p>
           <h2 id="trust-title" className="h2 mt-3">
-            Trusted by Travellers <span className="hl">Choosing Kashmir</span>
+            About <span className="hl">Kashmir Holiday Lab Tour &amp; Travels</span>
           </h2>
           <p className="lede mt-4">
-            Kashmir Holiday Lab is a tour and travel agency in Srinagar, planning Kashmir tour packages for travellers from
-            across India. We handle hotels, houseboats, cabs and sightseeing, so you can simply enjoy the valley.
+            {BUSINESS.legalName} is a Srinagar-based tour and travel agency, licensed by the J&amp;K Tourism Department
+            (Licence No. {BUSINESS.licenceNo}). We plan Kashmir tour packages and arrange hotels, houseboats, cabs and
+            sightseeing for travellers visiting the valley.
           </p>
 
           <div className="mt-7 max-w-md">

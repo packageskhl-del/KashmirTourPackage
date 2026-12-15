@@ -16,7 +16,8 @@ export default async function TestimonialsSection() {
     ...(google?.reviews || []).map((r) => ({ ...r, source: "Google" })),
     ...REVIEWS.map((r, i) => ({
       id: `manual-${i}`,
-      name: r.name,
+      // First name only, as the brief asks; the full review is on Google.
+      name: String(r.name || "").trim().split(/\s+/)[0] || "Google user",
       photo: null,
       authorUrl: null,
       rating: r.rating || 0,
@@ -37,16 +38,26 @@ export default async function TestimonialsSection() {
             What Our <span className="text-gold">Travellers Say</span>
           </h2>
           {reviewSummary() && (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15">
+            <a
+              href={BUSINESS.googleProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15 hover:bg-white/15"
+            >
               <span className="flex text-gold" aria-hidden="true">★★★★★</span>
               <span>{reviewSummary()}</span>
-            </p>
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+            </a>
           )}
         </Reveal>
 
         {reviews.length > 0 ? (
           <div className="mt-10">
             <ReviewCarousel reviews={reviews} />
+            <p className="mt-5 text-center text-xs text-white/60">
+              Reviews copied word for word from our Google Business Profile. Dates are as Google showed them in
+              November 2026.
+            </p>
           </div>
         ) : (
           <Reveal className="mx-auto mt-10 grid max-w-4xl items-center gap-8 rounded-3xl bg-white/6 p-6 ring-1 ring-white/10 sm:p-8 md:grid-cols-[auto_1fr]">

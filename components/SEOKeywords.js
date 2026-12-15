@@ -15,7 +15,7 @@ export default function SEOKeywords() {
             Popular Kashmir Tour Packages and <span className="hl">Travel Searches</span>
           </h2>
           <p className="lede mx-auto mt-4">
-            Looking for the best Kashmir tour packages? Whether you are comparing Kashmir holiday packages for a family,
+            Planning a Kashmir trip? Whether you are comparing Kashmir holiday packages for a family,
             planning a honeymoon or checking the Kashmir tour package price for winter, start with one of these.
           </p>
         </Reveal>

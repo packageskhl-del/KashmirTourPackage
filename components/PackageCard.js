@@ -57,7 +57,7 @@ export default function PackageCard({ pkg }) {
               <p className="font-display text-xl font-extrabold text-navy">
                 {pkg.oldPrice && <s className="mr-1.5 text-sm font-semibold text-muted">{pkg.oldPrice}</s>}
                 {pkg.price}
-                <span className="text-xs font-semibold text-muted"> / person</span>
+                <span className="text-xs font-semibold text-muted"> per person</span>
               </p>
             ) : (
               <p className="font-display text-base font-extrabold text-navy">Price on request</p>
@@ -70,12 +70,18 @@ export default function PackageCard({ pkg }) {
         </div>
 
         {/* What the starting price includes (from lib/packages.js) */}
-        <p className="mt-2 flex-1 text-[0.75rem] leading-relaxed text-muted">
-          <span className="font-bold text-navy">Includes: </span>
-          {[pkg.hotel, pkg.meals, pkg.transport, pkg.sightseeing && `Sightseeing: ${pkg.sightseeing}`]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
+        <div className="mt-2 flex-1 space-y-1 text-[0.75rem] leading-relaxed text-muted">
+          <p>
+            <span className="font-bold text-navy">Includes: </span>
+            {[pkg.hotel, pkg.meals, pkg.transport, pkg.sightseeing && `Sightseeing: ${pkg.sightseeing}`]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <p>
+            <span className="font-bold text-navy">Excludes: </span>
+            Flights or trains to and from Srinagar
+          </p>
+        </div>
 
         <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
           <EnquireLink interest={pkg.name} title={`Quote for ${pkg.name}`} className="btn btn-accent min-h-10 px-3">

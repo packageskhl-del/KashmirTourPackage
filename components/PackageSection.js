@@ -10,7 +10,7 @@ export default function PackageSection() {
           <div>
             <p className="eyebrow">Featured Kashmir Packages</p>
             <h2 id="packages-title" className="h2 mt-3">
-              Explore Our <span className="hl">Best Kashmir Tour Packages</span>
+              Our <span className="hl">Kashmir Tour Packages</span>
             </h2>
           </div>
           <p className="lede md:max-w-sm">
@@ -27,9 +27,13 @@ export default function PackageSection() {
           ))}
         </div>
 
-        <p className="mt-6 text-center text-xs text-muted">
-          Packages are planned from Srinagar. Flights or trains are not included unless stated in your quote. Prices shown are
-          starting rates per person; your final quote depends on travel dates, group size and stay category.
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm font-semibold text-navy">
+          Final price depends on travel dates, group size and hotel category. You receive a written quote before any
+          payment.
+        </p>
+        <p className="mt-2 text-center text-xs text-muted">
+          Prices are &quot;starting from&quot; rates per person. Packages are planned from Srinagar; flights or trains are
+          not included.
         </p>
       </div>
     </section>

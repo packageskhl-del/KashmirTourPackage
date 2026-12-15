@@ -1,21 +1,33 @@
-import { Building2, ExternalLink, Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { BadgeCheck, Building2, ExternalLink, Globe, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import { ADDRESS_LINE, BUSINESS } from "@/lib/site";
 import { CallLink, EmailLink, WhatsAppIcon, WhatsAppLink } from "./ContactLinks";
 import EnquiryForm from "./EnquiryForm";
 import EnquireLink from "./EnquireLink";
 import Reveal from "./Reveal";
 
-// Map: no embed is used until a verified Google Maps embed URL is supplied.
-// To add one, set NEXT_PUBLIC_MAP_EMBED_URL (Google Maps > Share > Embed a map).
-const MAP_EMBED_URL = process.env.NEXT_PUBLIC_MAP_EMBED_URL || "";
+// Map of the office address. NEXT_PUBLIC_MAP_EMBED_URL (Google Maps > Share > Embed a map)
+// overrides it with the exact Business Profile pin.
+const MAP_EMBED_URL =
+  process.env.NEXT_PUBLIC_MAP_EMBED_URL ||
+  `https://www.google.com/maps?q=${encodeURIComponent(`${BUSINESS.legalName}, ${ADDRESS_LINE}`)}&output=embed`;
 
 export default function ContactSection() {
   const rows = [
-    { icon: Building2, label: "Company", value: BUSINESS.name },
+    { icon: Building2, label: "Company", value: BUSINESS.legalName },
+    { icon: BadgeCheck, label: "Licence", value: `J&K Tourism Department Licence No. ${BUSINESS.licenceNo}` },
     { icon: UserRound, label: "Owner", value: BUSINESS.owner },
     { icon: Phone, label: "Phone", value: <CallLink location="contact" className="link-underline font-bold" /> },
     { icon: Mail, label: "Email", value: <EmailLink location="contact" className="link-underline break-all font-bold" /> },
     { icon: MapPin, label: "Address", value: <address className="not-italic">{ADDRESS_LINE}</address>, wide: true },
+    {
+      icon: Globe,
+      label: "Main website",
+      value: (
+        <a href={BUSINESS.mainWebsite} target="_blank" rel="noopener" className="link-underline font-bold">
+          kashmirholidaylab.com
+        </a>
+      ),
+    },
   ];
 
   return (
@@ -71,15 +83,15 @@ export default function ContactSection() {
             className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
           >
             <MapPin className="size-4" aria-hidden="true" />
-            View Kashmir Holiday Lab on Google
+            View our Google Business Profile
             <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
 
-          {MAP_EMBED_URL.startsWith("https://www.google.com/maps/embed") && (
+          {MAP_EMBED_URL.startsWith("https://www.google.com/maps") && (
             <iframe
               src={MAP_EMBED_URL}
-              title="Kashmir Holiday Lab location on Google Maps"
-              className="mt-8 aspect-video w-full rounded-2xl border-0"
+              title={`${BUSINESS.legalName} office location on Google Maps`}
+              className="mt-6 aspect-video w-full rounded-2xl border-0 bg-white/5"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -88,7 +100,7 @@ export default function ContactSection() {
 
         <Reveal delay={0.1} className="self-start">
           <div id="contact-form" className="scroll-mt-32 rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Free Kashmir Tour Plan</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Free Quote</p>
             <p className="font-display mt-1 text-2xl font-extrabold text-navy">Send us your trip details</p>
             <p className="mt-1 text-sm text-muted">A personalised itinerary and quote, with no obligation to book.</p>
             <div className="mt-5">

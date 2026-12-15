@@ -15,7 +15,7 @@ export const metadata = {
 const STEPS = [
   { icon: Clock, title: "We review your trip", text: "Our Srinagar team looks at your dates, group size and number of days." },
   { icon: Phone, title: "We call or WhatsApp you", text: "Expect a call or WhatsApp message on the mobile number you shared." },
-  { icon: MapPin, title: "You get your plan", text: "A customised itinerary and itemised quote, with no obligation to book." },
+  { icon: MapPin, title: "You get a written quote", text: "An itinerary and itemised quote before any payment, with no obligation to book." },
 ];
 
 export default function ThankYouPage() {
@@ -40,8 +40,8 @@ export default function ThankYouPage() {
             <CheckCircle2 className="mx-auto size-16 text-[#1f9d55]" aria-hidden="true" />
             <h1 className="h2 mt-5">Thank you, your enquiry has been sent</h1>
             <p className="mx-auto mt-3 max-w-lg text-muted">
-              We have received your Kashmir trip details. Our team in Srinagar will contact you shortly with your
-              personalised tour plan.
+              We have received your Kashmir trip details. The travel team at {BUSINESS.legalName}, Srinagar (J&amp;K
+              Tourism Licence No. {BUSINESS.licenceNo}), will call or WhatsApp you on the mobile number you shared, with a written quote and itinerary.
             </p>
 
             <ol className="mt-8 grid gap-4 text-left sm:grid-cols-3">
